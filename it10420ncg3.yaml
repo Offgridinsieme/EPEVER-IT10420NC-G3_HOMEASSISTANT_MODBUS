@@ -1,0 +1,1044 @@
+################### VERSIONE 1.3 15/09/2025 ###################################
+##############ADATTO A REGOLATORI DI CARICA MPPT EPEVER########################
+################################# 2025#########################################
+####SEGUIMI SU https://www.youtube.com/@OFFGRIDINSIEMEFREEENERGY ##############
+####SEGUIMI SU https://www.youtube.com/@A_TUTTO_TEST ##########################
+#### AIUTAMI A CREARE CONTENUTI TRAMITE UNA DONAZIONE A QUESTO LINK ###########
+###     https://www.paypal.com/donate/?hosted_button_id=4SPSQCN6ABT42     #####
+###############################################################################
+modbus:
+  - name: IT10420
+    type: tcp
+    host: 192.168.1.201
+    port: 502
+    timeout: 2
+    sensors:
+
+######################### PV1 ########################### 
+      - name: TENSIONE PV
+        unique_id: TENSIONE PV
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 12544
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: CORRENTE PV
+        unique_id: CORRENTE PV
+        scan_interval: 2
+        unit_of_measurement: A
+        slave: 1
+        address: 12545
+        input_type: input
+        scale: 0.01
+        device_class: current
+        precision: 2
+      - name: POTENZA ISTANTANEA
+        unique_id: POTENZA ISTANTANEA
+        unit_of_measurement: W
+        device_class: power
+        slave: 1
+        address: 12550
+        input_type: input
+        data_type: int32
+        scale: 0.01
+        precision: 2
+        swap: word
+        scan_interval: 1
+
+######################### PV2 ########################### 
+      - name: TENSIONE PV 2
+        unique_id: TENSIONE PV 2
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 12552
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: CORRENTE PV 2
+        unique_id: CORRENTE PV 2
+        scan_interval: 2
+        unit_of_measurement: A
+        slave: 1
+        address: 12553
+        input_type: input
+        scale: 0.01
+        device_class: current
+        precision: 2
+      - name: POTENZA ISTANTANEA 2
+        unique_id: POTENZA ISTANTANEA 2
+        unit_of_measurement: W
+        device_class: power
+        slave: 1
+        address: 12558
+        input_type: input
+        data_type: int32
+        scale: 0.01
+        precision: 2
+        swap: word
+        scan_interval: 1
+
+######################### BATTERY ########################### 
+      - name:  TENSIONE BATTERIA 
+        unique_id:  TENSIONE BATTERIA
+        scan_interval: 1
+        unit_of_measurement: V
+        slave: 1
+        address: 12564
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+
+      - name: ORRENTE BATTERIA
+        unique_id: CORRENTE BATTERIA
+        scan_interval: 2
+        unit_of_measurement: A
+        slave: 1
+        address: 12565
+        input_type: input
+        scale: 0.01
+        device_class: current
+        precision: 2
+      - name: CORRENTE DI SCARICA TOTALE
+        unique_id: CORRENTE DI SCARICA TOTALE
+        scan_interval: 2
+        unit_of_measurement: A
+        slave: 1
+        address: 12566
+        input_type: input
+        scale: 0.01
+        device_class: current
+        precision: 2
+      - name: CORRENTE TOTALE
+        unique_id: CORRENTE TOTALE
+        scan_interval: 2
+        unit_of_measurement: A
+        slave: 1
+        address: 12567
+        input_type: input
+        scale: 0.01
+        device_class: current
+        precision: 2
+        
+######################### SENSORI BMS ###########################  
+      - name: CORRENTE PACCO BATTERIA
+        unique_id: CORRENTE PACCO BATTERIA
+        scan_interval: 2
+        unit_of_measurement: A
+        slave: 1
+        address: 13339
+        input_type: input
+        scale: 0.1
+        device_class: current
+        precision: 2
+      - name: TEMPO RESIDUO
+        unique_id: TEMPO RESIDUO
+        unit_of_measurement: M
+        slave: 1
+        address: 13319
+        input_type: input
+        scale: 1
+        precision: 0
+      - name:  CAPACITA' TOTALE BATTERIA
+        unique_id:  CAPACITA' TOTALE BATTERIA
+        scan_interval: 1
+        unit_of_measurement: "Ah"
+        slave: 1
+        address: 13317
+        input_type: input
+        scale: 1
+        precision: 0
+      - name:  CAPACITA' RIMANENTE BATTERIA
+        unique_id:  CAPACITA' RIMANENTE BATTERIA
+        scan_interval: 1
+        unit_of_measurement: "%"
+        slave: 1
+        address: 13318
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: TEMPERATURA MOSFEET BATTERIA
+        unique_id: TEMPERATURA MOSFEET BATTERIA
+        unit_of_measurement: °C
+        slave: 1
+        address: 13324
+        input_type: input
+        device_class: temperature
+        scale: 0.01
+      - name: TEMPERATURA AMBIENTE BATTERIA
+        unique_id: TEMPERATURA AMBIENTE BATTERIA
+        unit_of_measurement: °C
+        slave: 1
+        address: 13323
+        input_type: input
+        device_class: temperature
+        scale: 0.01
+      - name: TEMPERATURA MASSIMA BATTERIA
+        unique_id: TEMPERATURA MASSIMA BATTERIA
+        unit_of_measurement: °C
+        slave: 1
+        address: 13320
+        input_type: input
+        device_class: temperature
+        scale: 0.01
+      - name: TEMPERATURA MINIMA BATTERIA
+        unique_id: TEMPERATURA MINIMA BATTERIA
+        unit_of_measurement: °C
+        slave: 1
+        address: 13321
+        input_type: input
+        device_class: temperature
+        scale: 0.01
+      - name: TENSIONE PACCO BATTERIA
+        unique_id: TENSIONE PACCO BATTERIA
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 13338
+        input_type: input
+        scale: 0.1
+        device_class: voltage
+        precision: 2
+      - name: PROTOCOLLO BATTERIA
+        unique_id: PROTOCOLLO BATTERIA
+        scan_interval: 1
+        slave: 1
+        address: 13335
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: SENSORE STATO TENSIONE PACCO BATTERIA
+        unique_id: SENSORE STATO TENSIONE PACCO BATTERIA
+        scan_interval: 1
+        slave: 1
+        address: 13327
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: NUMERO CELLE
+        unique_id: NUMERO CELLE
+        slave: 1
+        address: 13312
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: CICLI BATTERIA
+        unique_id: CICLI BATTERIA
+        slave: 1
+        address: 13325
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: STATO DELLE CELLE
+        unique_id: STATO DELLE CELLE
+        slave: 1
+        address: 13334
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: TEMPERATURA E STATO DELLE CELLE
+        unique_id: TEMPERATURA E STATO DELLE CELLE
+        slave: 1
+        address: 13330
+        input_type: input
+        scale: 1
+        precision: 0
+        
+      - name: cicli batteria
+        unique_id: cicli batteria
+        slave: 1
+        address: 13325
+        scale: 1
+        precision: 0
+      - name: NUMERO CELLE 2
+        unique_id: NUMERO CELLE 2
+        slave: 1
+        address: 12554
+        scale: 1
+        precision: 0
+        
+      - name: TENSIONE PACCO BATTERIA
+        unique_id: TENSIONE PACCO BATTERIA
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 13313
+
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: CORRENTE BATTERIA
+        unique_id: CORRENTE BATTERIA
+        scan_interval: 3
+        unit_of_measurement: A
+        slave: 1
+        address: 13313
+        input_type: input
+        scale: 0.01
+        device_class: current
+        precision: 2
+      - name:   POTENZA BATTERIA
+        unique_id:   POTENZA BATTERIA
+        unit_of_measurement: W
+        device_class: power
+        slave: 1
+        address: 13314
+        input_type: input
+        data_type: int32
+        scale: 0.01
+        precision: 2
+        swap: word
+        scan_interval: 1
+
+      - name: MASSIMA TENSIONE PV OGGI
+        unique_id: MASSIMA TENSIONE PV OGGI
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 13056
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: MASSIMA TENSIONE BATTERIA OGGI
+        unique_id: MASSIMA TENSIONE BATTERIA OGGI
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 13057
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: MINIMA TENSIONE BATTERIA OGGI
+        unique_id: MINIMA TENSIONE BATTERIA OGGI
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 13058
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+
+######################### SENSORI DI STATO REGOLATORE #######################
+      - name: SENSORE BATTERY STATUS
+        unique_id: SENSORE BATTERY STATUS
+        slave: 1
+        address: 12800
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: SENSORE LOAD STATUS
+        unique_id: SENSORE LOAD STATUS
+        slave: 1
+        address: 12801
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: SENSORE EQUIPMENTCHARGING STATUS 1
+        unique_id: SENSORE EQUIPMENTCHARGING STATUS 1
+        slave: 1
+        address: 12802
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: SENSORE EQUIPMENTCHARGING STATUS 2
+        unique_id: SENSORE EQUIPMENTCHARGING STATUS 2
+        slave: 1
+        address: 12803
+        input_type: input
+        scale: 1
+        precision: 0
+      - name: SENSORE EQUIPMENT STATUS
+        unique_id: SENSORE EQUIPMENT STATUS
+        slave: 1
+        address: 12805
+        input_type: input
+        scale: 1
+        precision: 0
+######################### DATI IMPOSTATI REGOLATORE ######################### 
+      - name: Overvoltage Disconnect Voltage
+        unique_id: Overvoltage Disconnect Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36871
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Charging Limit Voltage
+        unique_id: Charging Limit Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36872
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Overvoltage Recovery Voltage
+        unique_id: Overvoltage Recovery Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36873
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Equalization Charging Voltage
+        unique_id: Equalization Charging Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36874
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Bulk Charging Voltage
+        unique_id: Bulk Charging Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36875
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Float Charging Voltage
+        unique_id: Float Charging Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36876
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Bulk Recovery Voltage
+        unique_id: Bulk Recovery Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36877
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Low Voltage Recovery Voltage
+        unique_id: Low Voltage Recovery Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36878
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Undervoltage Alarm Recovery Voltage
+        unique_id: Undervoltage Alarm Recovery Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36879
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Undervoltage Alarm Voltage
+        unique_id: Undervoltage Alarm Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36880
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Low Voltage Disconnect Voltage
+        unique_id: Low Voltage Disconnect Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36881
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Discharging Limit Voltage
+        unique_id: Discharging Limit Voltage
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 36882
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Maximum Charging Current
+        unique_id: Maximum Charging Current
+        scan_interval: 10
+        unit_of_measurement: A
+        slave: 1
+        address: 36883
+        input_type: holding
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: Equalization Charging Time
+        unique_id: Equalization Charging Time
+        unit_of_measurement: M
+        slave: 1
+        address: 36884
+        input_type: holding
+        scale: 0.01
+        precision: 0
+      - name: Bulk Charging Time
+        unique_id: Bulk Charging Time
+        unit_of_measurement: M
+        slave: 1
+        address: 36885
+        scale: 1
+        precision: 0
+      - name: Lithium Battery Protection
+        unique_id: Lithium Battery Protection
+        slave: 1
+        address: 36886
+        scale: 1
+        precision: 0
+      - name:  Low Temperature Charging Limit
+        unique_id:  Low Temperature Charging Limit
+        unit_of_measurement: °C
+        slave: 1
+        address: 36887
+        input_type: holding
+        device_class: temperature
+        scale: 0.01
+      - name:  Low Temperature Discharging Limit
+        unique_id:  Low Temperature Discharging Limit
+        unit_of_measurement: °C
+        slave: 1
+        address: 36888
+        input_type: holding
+        device_class: temperature
+        scale: 0.01
+      - name:  Battery Maximum Temperature Limit
+        unique_id:  Battery Maximum Temperature Limit
+        unit_of_measurement: °C
+        slave: 1
+        address: 36892
+        input_type: holding
+        device_class: temperature
+        scale: 0.01
+      - name:  Battery Minimum Temperature Limit
+        unique_id:  Battery Minimum Temperature Limit
+        unit_of_measurement: °C
+        slave: 1
+        address: 36893
+        input_type: holding
+        device_class: temperature
+        scale: 0.01
+      - name: Equipment Maximum Temperature Limit
+        unique_id: Equipment Maximum Temperature Limit
+        unit_of_measurement: °C
+        slave: 1
+        address: 36894
+        input_type: holding
+        device_class: temperature
+        scale: 0.01
+      - name: Equipment Maximum Temperature Limit Recovery
+        unique_id: Equipment Maximum Temperature Limit Recovery
+        unit_of_measurement: °C
+        slave: 1
+        address: 36895
+        input_type: holding
+        device_class: temperature
+        scale: 0.01
+      - name: Power Module Maximum Temperature Limit
+        unique_id: Power Module Maximum Temperature Limit
+        unit_of_measurement: °C
+        slave: 1
+        address: 36896
+        input_type: holding
+        device_class: temperature
+        scale: 0.01
+      - name: Power Module Maximum Temperature Limit Recovery
+        unique_id: Power Module Maximum Temperature Limit Recovery
+        unit_of_measurement: °C
+        slave: 1
+        address: 36897
+        input_type: holding
+        device_class: temperature
+        scale: 0.01
+      - name: PV Connection Mode
+        unique_id: PV Connection Mode
+        slave: 1
+        address: 36930
+        scale: 1
+        precision: 0
+      - name: Parallel Battery Maximum Charging Current
+        unique_id: Parallel Battery Maximum Charging Current
+        scan_interval: 10
+        unit_of_measurement: A
+        slave: 1
+        address: 36935
+        input_type: holding
+        scale: 1
+        device_class: voltage
+        precision: 2
+#      - name: SENSORE TIPO BATTERIA
+#        unique_id: SENSORE TIPO BATTERIA
+#        slave: 1
+#        address: 36864
+#        input_type: holding
+#        scale: 1
+#        precision: 0      
+######################### VARI ########################### 
+
+      - name: LIMITE CORRENTE IMPOSTATA
+        unique_id: LIMITE CORRENTE IMPOSTATA
+        scan_interval: 2
+        unit_of_measurement: A
+        slave: 1
+        address: 36883
+        input_type: holding
+        scale: 0.01
+        device_class: current
+        precision: 2
+      - name:  SONDA TEMP EXT
+        unique_id:  SONDA TEMP EXT
+        scan_interval: 5
+        unit_of_measurement: °C
+        slave: 1
+        address: 12568
+        input_type: input
+        device_class: temperature
+        scale: 0.01
+      - name:  SOC
+        unique_id:  SOC
+        scan_interval: 1
+        unit_of_measurement: "%"
+        slave: 1
+        address: 12569
+        input_type: input
+        scale: 1
+        precision: 0
+      - name:  TEMPERATURA REGOLATORE
+        unique_id:  TEMPERATURA REGOLATORE
+        scan_interval: 5
+        unit_of_measurement: °C
+        slave: 1
+        address: 12570
+        input_type: input
+        device_class: temperature
+        scale: 0.01
+      - name:  TENSIONE DI SISTEMA BATTERIA
+        unique_id:  TENSIONE DI SISTEMA BATTERIA
+        scan_interval: 10
+        unit_of_measurement: V
+        slave: 1
+        address: 12573
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: CORRENTE TOTALE PV
+        unique_id: CORRENTE TOTALE PV
+        scan_interval: 2
+        unit_of_measurement: A
+        slave: 1
+        address: 12575
+        input_type: input
+        scale: 0.01
+        device_class: current
+        precision: 2
+      - name:   POTENZA ISTANTANEA PV TOTALE
+        unique_id:   POTENZA ISTANTANEA PV TOTALE
+        unit_of_measurement: W
+        device_class: power
+        slave: 1
+        address: 12576
+        input_type: input
+        data_type: int32
+        scale: 0.01
+        precision: 2
+        swap: word
+        scan_interval: 1
+
+      - name: MASSIMA TENSIONE PV OGGI
+        unique_id: MASSIMA TENSIONE PV OGGI
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 13056
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: MASSIMA TENSIONE BATTERIA OGGI
+        unique_id: MASSIMA TENSIONE BATTERIA OGGI
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 13057
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+      - name: MINIMA TENSIONE BATTERIA OGGI
+        unique_id: MINIMA TENSIONE BATTERIA OGGI
+        scan_interval: 3
+        unit_of_measurement: V
+        slave: 1
+        address: 13058
+        input_type: input
+        scale: 0.01
+        device_class: voltage
+        precision: 2
+        
+######################### REPORT ENERGIA GENERATA ###########################
+      - name: PRODUZIONE OGGI 
+        unique_id: PRODUZIONE OGGI
+        unit_of_measurement: Kwh
+        device_class: power
+        slave: 1
+        address: 13067
+        input_type: input
+        data_type: int32
+        scale: 0.01
+        precision: 2
+        swap: word
+        scan_interval: 1
+      - name: PRODUZIONE MENSILE
+        unique_id: PRODUZIONE MENSILE
+        unit_of_measurement: Kwh
+        device_class: power
+        slave: 1
+        address: 13069
+        input_type: input
+        data_type: int32
+        scale: 0.01
+        precision: 2
+        swap: word
+        scan_interval: 1
+      - name:   PRODUZIONE ANNUALE
+        unique_id:   PRODUZIONE ANNUALE
+        unit_of_measurement: Kwh
+        device_class: power
+        slave: 1
+        address: 13071
+        input_type: input
+        data_type: int32
+        scale: 0.01
+        precision: 2
+        swap: word
+        scan_interval: 1
+      - name:   PRODUZIONE TOTALE
+        unique_id:   PRODUZIONE TOTALE
+        unit_of_measurement: Kwh
+        device_class: power
+        slave: 1
+        address: 13073
+        input_type: input
+        data_type: int32
+        scale: 0.01
+        precision: 2
+        swap: word
+        scan_interval: 1
+        
+
+ ######################### SWITCH E SENSORI AGGIUNTIVI ###########################        
+
+
+    switches:      
+      - name: CARICA ON/OFF
+        unique_id: CARICA ON/OFF
+        address: 0
+        slave: 1
+        write_type: coils
+        command_on: 1
+        command_off: 0
+        verify:
+          address: 0
+          state_on: 1
+          state_off: 0
+      - name: MODO MANUALE LOAD
+        unique_id: MODO MANUALE LOAD
+        address: 36899
+        slave: 1
+        write_type: holding
+        command_on: 1
+        command_off: 0
+        verify:
+          input_type: holding
+          address: 36898
+          state_on: 1
+          state_off: 0
+      - name: USCITA LOAD
+        unique_id: USCITA LOAD
+        address: 3
+        slave: 1
+        write_type: coils
+        command_on: 1
+      - name: RESET STATISTICA PRODUZIONE
+        unique_id: RESET STATISTICA PRODUZIONE
+        address: 8
+        slave: 1
+        write_type: coils
+        command_on: 1
+      - name: RESET ERRORI
+        unique_id: RESET ERRORI
+        address: 9
+        slave: 1
+        write_type: coils
+        command_on: 1
+        command_off: 0
+
+automation:
+  - alias: "Reset switch auto-off"
+    trigger:
+      - platform: state
+        entity_id: switch.reset_statistica_produzione
+        to: "on"
+    action:
+      - delay: "00:00:01"
+      - service: switch.turn_off
+        target:
+          entity_id: switch.reset_statistica_produzione
+
+
+  - alias: "Reset errori auto-off"
+    trigger:
+      - platform: state
+        entity_id: switch.reset_errori
+        to: "on"
+    action:
+      - delay: "00:00:01"
+      - service: switch.turn_off
+        target:
+          entity_id: switch.reset_errori
+
+
+
+sensor:
+  - platform: template
+    sensors:
+      epeverstatustext:
+        friendly_name: STATO TENSIONE BACCO BATTERIA
+        unique_id: STATO TENSIONE PACCO BATTERIA
+        value_template: >-
+          {% set mapper =  {
+              '0' : 'NORMALE',
+              '1' : 'ALLARME TENSIONE BASSA',
+              '2' : 'ALLARME TENSIONE ALTA' } %}
+          {% set state =  states.sensor.sensore_stato_tensione_pacco_batteria.state %}
+          {{ mapper[state] if state in mapper else 'Unknown' }}
+  - platform: template
+    sensors:
+      epeverstatustext:
+        friendly_name: "MODALITA' PV"
+        unique_id: MODALITA' PV
+        value_template: >-
+          {% set mapper =  {
+              '0' : 'INDIPENDENTE',
+              '1' : 'CENTRALIZZATO' } %}
+          {% set state =  states.sensor.pv_connection_mode.state %}
+          {{ mapper[state] if state in mapper else 'Unknown' }}
+  - platform: template
+    sensors:
+      epeverstatustext:
+        friendly_name: "PROTEZIONE BATTERIA LITIO"
+        unique_id: PROTEZIONE BATTERIA LITIO
+        value_template: >-
+          {% set mapper =  {
+              '3' : 'ABILITATA',
+              '4' : 'DISABILITATA' } %}
+          {% set state =  states.sensor.lithium_battery_protection.state %}
+          {{ mapper[state] if state in mapper else 'Unknown' }}
+  - platform: template
+    sensors:
+      epeverstatustext:
+        friendly_name: "STATO REG7 battery"
+        unique_id: STATO REG7 battery
+        value_template: >-
+          {% set mapper =  {
+              '0' : 'NORMAL',
+              '1' : 'NOT CHARGING',
+              '2' : 'NONE',
+              '3' : 'NONE',
+              '4' : 'NONE',
+              '5' : 'NONE',
+              '6' : 'NONE',
+              '24579' : 'SOVRASCARICA BATTERIA! TENSIONE BASSA!' } %}
+          {% set state =  states.sensor.sensore_battery_status.state %}
+          {{ mapper[state] if state in mapper else 'Unknown' }}
+  - platform: template
+    sensors:
+      epeverstatustext:
+        friendly_name: "STATO DI CARICA 1"
+        unique_id: stato_di_carica_1
+        value_template: >-
+          {% set mapper =  {
+            '0': 'NON IN CARICA! PV INATTIVA',
+            '1': 'NON IN CARICA! PV ATTIVA',
+            '2': 'NON IN CARICA! PV INATTIVA',
+            '3': 'NON IN CARICA! PV ATTIVA',
+            '4': 'FLOAT! PV INATTIVA',
+            '5': 'FLOAT!! PV ATTIVA',
+            '6': 'FLOAT! PV INATTIVA',
+            '7': 'FLOAT! PV ATTIVA',
+            '8': 'BULK CHARGING PV INATTIVA',
+            '9': 'BULK CHARGING! PV ATTIVA',
+            '10': 'BULK CHARGING! PV INATTIVA',
+            '11': 'BULK CHARGING! PV ATTIVA',
+            '12': 'EQUALIZATION CHARGING! PV INATTIVA',
+            '13': 'EQUALIZATION CHARGING! PV ATTIVA',
+            '14': 'EQUALIZATION CHARGING! PV INATTIVA',
+            '15': 'EQUALIZATION CHARGING! PV ATTIVA'
+          } %}
+          {% set state = states('sensor.sensore_equipmentcharging_status_1') %}
+          {{ mapper[state] if state in mapper else 'Sconosciuto (' ~ state ~ ')' }}
+
+  - platform: template
+    sensors:
+      epeverstatustext:
+        friendly_name: "STATO DI CARICA 2"
+        unique_id: stato_di_carica_2
+        value_template: >-
+          {% set mapper =  {
+              '0' : 'NOT CHARGE',
+              '1' : 'NORMAL',
+              '2' : 'none',
+              '3' : 'none',
+              '4' : 'none',
+              '5' : 'FLOAT',
+              '64' : 'ERRORE RELE PV 1',
+              '128' : 'ERRORE RELE PV2',
+              '9' : 'BOOST CHARGING',
+              '16' : 'POLARITA INVERTITA',
+              '512' : 'POTENZA PV INSUFFICENTE',
+              '11' : 'none' } %}
+          {% set state =  states.sensor.sensore_equipmentcharging_status_2.state %}
+          {{ mapper[state] if state in mapper else 'Unknown' }}
+
+
+  - platform: template
+    sensors:
+      epeverstatustext:
+        friendly_name: "STATO charging 1"
+        unique_id: STATO charging 1
+        value_template: >-
+          {% set mapper =  {
+              '0' : 'NOT CHARGE',
+              '1' : 'NORMAL',
+              '2' : 'SOTTOTENSIONE!',
+              '3' : 'none',
+              '4' : 'none',
+              '5' : 'FLOAT',
+              '6' : 'none',
+              '7' : 'none',
+              '9' : 'BOOST CHARGING',
+              '35' : 'OVER VOLTAGE',
+              '10' : 'none',
+              '11' : 'none' } %}
+          {% set state =  states.sensor.sensore_equipmentcharging_status_1.state %}
+          {{ mapper[state] if state in mapper else 'Unknown' }}
+  - platform: template
+    sensors:
+      epeverstatustext:
+        friendly_name: "STATO charging 2"
+        unique_id: STATO charging 2
+        value_template: >-
+          {% set mapper =  {
+              '0' : 'NOT CHARGE',
+              '1' : 'NORMAL',
+              '2' : 'none',
+              '3' : 'none',
+              '4' : 'none',
+              '5' : 'FLOAT',
+              '6' : 'none',
+              '7' : 'none',
+              '9' : 'BOOST CHARGING',
+              '35' : 'OVER VOLTAGE',
+              '10' : 'none',
+              '11' : 'none' } %}
+          {% set state =  states.sensor.sensore_equipmentcharging_status_2.state %}
+          {{ mapper[state] if state in mapper else 'Unknown' }}
+  - platform: template
+    sensors:
+      epeverstatustext:
+        friendly_name: PROTOCOLLO COMUNICAZIONE REGOLATORE
+        unique_id: PROTOCOLLO COMUNICAZIONE REGOLATORE
+        value_template: >-
+          {% set mapper =  {
+              '1' : 'NARADA',
+              '2' : 'NARADA',
+              '3' : 'LINKDATA',
+              '4' : 'LINKDATA',
+              '5' : 'SACREDSUN',
+              '6' : 'RITAR',
+              '7' : 'SACREDSUN',
+              '8' : 'RITAR',
+              '9' : 'SUNNEW',
+              '10' : 'EPEVER',
+              '11' : 'PYLONTECH',
+              '12' : 'MERITSUN',
+              '13' : 'FOXESS',
+              '14' : 'AOBO',
+              '15' : 'MERITSUN (BRAZIL)',
+              '16' : 'UNICOBA',
+              '17' : 'EVEREXCEED',
+              '18' : 'SHANGAI ENERGY',
+              '19' : 'DYNESS',
+              '20' : 'UNICOBA',
+              '21' : 'PYLONTECH',
+              '22' : 'JIN YUAN HUAN YU',
+              '23' : 'OLITER',
+              '24' : 'SUNSTONE',
+              '25' : 'TOPBAND',
+              '26' : 'VOLTRONIC POWER',
+              '27' : 'EPEVER' } %}
+          {% set state =  states.sensor.protocollo_batteria.state %}
+          {{ mapper[state] if state in mapper else 'Unknown' }}
+#  - platform: template
+#    sensors:
+#     epeverstatustext:
+#        friendly_name: TIPO BATTERIA
+#        unique_id: TIPO BATTERIA
+#        value_template: >-
+#          {% set mapper =  {
+#              '1' : 'AGM',
+#              '2' : 'GEL',
+#              '3' : 'FLD',
+#              '4' : 'LFP4S',
+#              '5' : 'LFP8S',
+#              '6' : 'LFP15S',
+#              '7' : 'LFP16S',
+#              '8' : 'LNCM3S',
+#              '9' : 'LNCM6S',
+#              '10' : 'LNCM7S',
+#              '11' : 'LNCM13S',
+#              '12' : 'LNCM14S',
+#              '13' : 'USER' } %}
+#          {% set state =  states.sensor.sensore_tipo_batteria.state %}
+#          {{ mapper[state] if state in mapper else 'Unknown' }}
+template:
+  - sensor:
+      - name: "TEMPO RESIDUO BATTERIA"
+        unique_id: TEMPO RESIDUO BATTERIA
+        unit_of_measurement: "h"
+        state: >
+          {% if states('sensor.tempo_residuo') | is_number %}
+            {{ (states('sensor.tempo_residuo') | float / 60) | round(2) }}
+          {% else %}
+            unknown
+          {% endif %}
+
